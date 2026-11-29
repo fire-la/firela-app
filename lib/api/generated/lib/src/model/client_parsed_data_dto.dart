@@ -15,8 +15,8 @@ part 'client_parsed_data_dto.g.dart';
 /// * [amount] - Transaction amount
 /// * [currency] - Currency code
 /// * [date] - Transaction date (ISO 8601)
-/// * [payee] - Payee/merchant name
-/// * [narration] - Transaction narration
+/// * [payee] - Payee/merchant name. Explicit null clears the slot (absent keeps the session value); an untouched slot echoes its session value.
+/// * [narration] - Transaction narration. Explicit null clears the slot (absent keeps the session value); an untouched slot echoes its session value.
 /// * [category] - Category in canonical form (catalog slug or Stage-2 rule keyword token, ADR-0116) — echo back verbatim from parsedData.category. Foreign forms (locale display names, account paths) are rejected with nlp.category.invalid.
 /// * [incomeType] - Income type
 /// * [incomeSource] - Income source
@@ -41,11 +41,11 @@ abstract class ClientParsedDataDto implements Built<ClientParsedDataDto, ClientP
   @BuiltValueField(wireName: r'date')
   String? get date;
 
-  /// Payee/merchant name
+  /// Payee/merchant name. Explicit null clears the slot (absent keeps the session value); an untouched slot echoes its session value.
   @BuiltValueField(wireName: r'payee')
   String? get payee;
 
-  /// Transaction narration
+  /// Transaction narration. Explicit null clears the slot (absent keeps the session value); an untouched slot echoes its session value.
   @BuiltValueField(wireName: r'narration')
   String? get narration;
 
@@ -135,20 +135,16 @@ class _$ClientParsedDataDtoSerializer implements PrimitiveSerializer<ClientParse
         specifiedType: const FullType(String),
       );
     }
-    if (object.payee != null) {
-      yield r'payee';
-      yield serializers.serialize(
-        object.payee,
-        specifiedType: const FullType(String),
-      );
-    }
-    if (object.narration != null) {
-      yield r'narration';
-      yield serializers.serialize(
-        object.narration,
-        specifiedType: const FullType(String),
-      );
-    }
+    yield r'payee';
+    yield object.payee == null ? null : serializers.serialize(
+      object.payee,
+      specifiedType: const FullType.nullable(String),
+    );
+    yield r'narration';
+    yield object.narration == null ? null : serializers.serialize(
+      object.narration,
+      specifiedType: const FullType.nullable(String),
+    );
     if (object.category != null) {
       yield r'category';
       yield serializers.serialize(
@@ -266,15 +262,17 @@ class _$ClientParsedDataDtoSerializer implements PrimitiveSerializer<ClientParse
         case r'payee':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.payee = valueDes;
           break;
         case r'narration':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.narration = valueDes;
           break;
         case r'category':

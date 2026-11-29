@@ -14,8 +14,8 @@ part 'update_transaction_dto.g.dart';
 ///
 /// Properties:
 /// * [flag] - Transaction flag (CLEARED, PENDING, etc.)
-/// * [payee] - Payee name
-/// * [narration] - Transaction narration/description
+/// * [payee] - Payee name. Explicit null clears the payee (DB NULL); an absent key leaves it unchanged.
+/// * [narration] - Transaction narration/description. Explicit null clears it (empty string — the column is NOT NULL); an absent key leaves it unchanged.
 /// * [tags] - Transaction tags
 /// * [links] - Transaction links
 /// * [meta] - Transaction metadata (JSON object)
@@ -26,11 +26,11 @@ abstract class UpdateTransactionDto implements Built<UpdateTransactionDto, Updat
   UpdateTransactionDtoFlagEnum? get flag;
   // enum flagEnum {  CLEARED,  PENDING,  PADDING,  SUMMARIZE,  TRANSFER,  CONVERSIONS,  };
 
-  /// Payee name
+  /// Payee name. Explicit null clears the payee (DB NULL); an absent key leaves it unchanged.
   @BuiltValueField(wireName: r'payee')
   String? get payee;
 
-  /// Transaction narration/description
+  /// Transaction narration/description. Explicit null clears it (empty string — the column is NOT NULL); an absent key leaves it unchanged.
   @BuiltValueField(wireName: r'narration')
   String? get narration;
 
@@ -80,14 +80,14 @@ class _$UpdateTransactionDtoSerializer implements PrimitiveSerializer<UpdateTran
       yield r'payee';
       yield serializers.serialize(
         object.payee,
-        specifiedType: const FullType(String),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.narration != null) {
       yield r'narration';
       yield serializers.serialize(
         object.narration,
-        specifiedType: const FullType(String),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.tags != null) {
@@ -144,15 +144,17 @@ class _$UpdateTransactionDtoSerializer implements PrimitiveSerializer<UpdateTran
         case r'payee':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.payee = valueDes;
           break;
         case r'narration':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.narration = valueDes;
           break;
         case r'tags':
