@@ -28938,12 +28938,18 @@ components:
           example: CLEARED
         payee:
           type: string
-          description: Payee name
+          nullable: true
+          description: >-
+            Payee name. Explicit null clears the payee (DB NULL); an absent key
+            leaves it unchanged.
           maxLength: 500
           example: Whole Foods Market
         narration:
           type: string
-          description: Transaction narration/description
+          nullable: true
+          description: >-
+            Transaction narration/description. Explicit null clears it (empty
+            string — the column is NOT NULL); an absent key leaves it unchanged.
           maxLength: 1000
           example: Weekly grocery shopping
         tags:
@@ -32899,11 +32905,17 @@ components:
           example: '2026-08-15'
         payee:
           type: string
-          description: Payee/merchant name
+          nullable: true
+          description: >-
+            Payee/merchant name. Explicit null clears the slot (absent keeps the
+            session value); an untouched slot echoes its session value.
           example: Starbucks
         narration:
           type: string
-          description: Transaction narration
+          nullable: true
+          description: >-
+            Transaction narration. Explicit null clears the slot (absent keeps
+            the session value); an untouched slot echoes its session value.
         category:
           type: string
           description: >-
@@ -32954,6 +32966,9 @@ components:
           type: string
           description: Display-only warning from the prior response; accepted but ignored.
           example: Cross-currency settlement applies.
+      required:
+        - payee
+        - narration
     AccountSelectionDto:
       type: object
       properties:
