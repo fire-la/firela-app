@@ -32999,8 +32999,9 @@ components:
           type: boolean
           description: >-
             Structured confirm signal — bypasses NL confirm-word matching when
-            true. Send parsedData field edits alongside. The NL word-list path
-            is the fallback.
+            true. Send parsedData field edits alongside. In the confirm_account
+            state, also accepts the suggestedAccount when no explicit selection
+            is present. The NL word-list path is the fallback.
           example: true
         sessionId:
           type: string
