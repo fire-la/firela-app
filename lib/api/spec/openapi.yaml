@@ -33001,7 +33001,9 @@ components:
             Structured confirm signal — bypasses NL confirm-word matching when
             true. Send parsedData field edits alongside. In the confirm_account
             state, also accepts the suggestedAccount when no explicit selection
-            is present. The NL word-list path is the fallback.
+            is present. In the confirm_rule state, accepts the matchedRule; an
+            offered selectedRuleId still wins, and accompanying message text is
+            ignored. The NL word-list path is the fallback.
           example: true
         sessionId:
           type: string
