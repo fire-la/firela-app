@@ -15,7 +15,7 @@ part 'process_nlp_dto.g.dart';
 ///
 /// Properties:
 /// * [message] - Natural language text describing a transaction. Optional when `confirm` is true (structured confirm); otherwise required.
-/// * [confirm] - Structured confirm signal — bypasses NL confirm-word matching when true. Send parsedData field edits alongside. In the confirm_account state, also accepts the suggestedAccount when no explicit selection is present. The NL word-list path is the fallback.
+/// * [confirm] - Structured confirm signal — bypasses NL confirm-word matching when true. Send parsedData field edits alongside. In the confirm_account state, also accepts the suggestedAccount when no explicit selection is present. In the confirm_rule state, accepts the matchedRule; an offered selectedRuleId still wins, and accompanying message text is ignored. The NL word-list path is the fallback.
 /// * [sessionId] - Session ID for multi-turn conversation (auto-generated if not provided)
 /// * [parsedData] 
 /// * [selectedRuleId] - confirm_rule echo-back: rule id selected from the prior confirm_rule response (matchedRule.id or alternatives[i].ruleId). Applied directly when the session is confirming_rule — no NL re-parse.
@@ -32,7 +32,7 @@ abstract class ProcessNlpDto implements Built<ProcessNlpDto, ProcessNlpDtoBuilde
   @BuiltValueField(wireName: r'message')
   String? get message;
 
-  /// Structured confirm signal — bypasses NL confirm-word matching when true. Send parsedData field edits alongside. In the confirm_account state, also accepts the suggestedAccount when no explicit selection is present. The NL word-list path is the fallback.
+  /// Structured confirm signal — bypasses NL confirm-word matching when true. Send parsedData field edits alongside. In the confirm_account state, also accepts the suggestedAccount when no explicit selection is present. In the confirm_rule state, accepts the matchedRule; an offered selectedRuleId still wins, and accompanying message text is ignored. The NL word-list path is the fallback.
   @BuiltValueField(wireName: r'confirm')
   bool? get confirm;
 
