@@ -26675,6 +26675,53 @@ paths:
         - Auth
       security:
         - bearer: []
+  /api/v1/auth/sessions/relay:
+    post:
+      operationId: AuthController_relayTokenLogin
+      summary: Exchange an access token for a relay-bound JWT (#2343)
+      description: >-
+        Mints a credential for firela-relay's self-service API: RS256-signed
+        (verified with the public key from GET /auth/keys, kid in the token
+        header), claims exactly iss=firela-vlt, aud=firela-relay, sub=<vlt user
+        id>, iat, exp; TTL 10 minutes; no other identity attributes. vlt's own
+        endpoints reject this token class (audience separation).
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelayLoginDto'
+      responses:
+        '200':
+          description: >-
+            Relay-bound login successful — the token is consumed only by
+            firela-relay, never by vlt endpoints
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RelayLoginResponseDto'
+        '401':
+          description: Invalid access token
+      tags:
+        - Auth
+      security:
+        - bearer: []
+  /api/v1/auth/keys:
+    get:
+      operationId: JwksController_getJwks
+      summary: 'Public verification keys for relay-bound JWTs (JWKS, #2343)'
+      description: >-
+        Standard JWKS body. Currently one active RS256 key; consumers select by
+        the token header kid. Responses may be cached — the kid in each token
+        identifies the key that signed it, so a cached key set stays valid until
+        every token signed by a retired key has expired.
+      parameters: []
+      responses:
+        '200':
+          description: JWKS with the active relay-token verification key(s)
+      tags:
+        - Auth
   /api/v1/{region}/community/parser-contributions:
     post:
       operationId: ParserContributionController_create
@@ -35192,6 +35239,25 @@ components:
           type: string
           description: Advisor-scoped JWT auth token (short TTL, aggregate-only)
           example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+      required:
+        - authToken
+    RelayLoginDto:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          description: Access token to exchange for a relay-bound token
+      required:
+        - accessToken
+    RelayLoginResponseDto:
+      type: object
+      properties:
+        authToken:
+          type: string
+          description: >-
+            Relay-bound JWT auth token (RS256, 10m TTL, aud=firela-relay —
+            verified via GET /auth/keys)
+          example: eyJhbGciOiJSUzI1NiIsImtpZCI6IuJ9...
       required:
         - authToken
     ParserContributionMetaDto:
