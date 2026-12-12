@@ -156,6 +156,8 @@ Class | Method | HTTP request | Description
 [*AdminPayeeProfilesApi*](doc/AdminPayeeProfilesApi.md) | [**payeeProfileAdminControllerVerify**](doc/AdminPayeeProfilesApi.md#payeeprofileadmincontrollerverify) | **POST** /api/v1/admin/payee-profiles/{id}/verify | Verify payee profile (Admin only)
 [*AuthApi*](doc/AuthApi.md) | [**authControllerAccessTokenLogin**](doc/AuthApi.md#authcontrolleraccesstokenlogin) | **POST** /api/v1/auth/sessions/anonymous | Anonymous login with access token
 [*AuthApi*](doc/AuthApi.md) | [**authControllerAdvisorTokenLogin**](doc/AuthApi.md#authcontrolleradvisortokenlogin) | **POST** /api/v1/auth/sessions/advisor | Exchange an access token for an advisor-scoped, short-TTL JWT (#1512)
+[*AuthApi*](doc/AuthApi.md) | [**authControllerRelayTokenLogin**](doc/AuthApi.md#authcontrollerrelaytokenlogin) | **POST** /api/v1/auth/sessions/relay | Exchange an access token for a relay-bound JWT (#2343)
+[*AuthApi*](doc/AuthApi.md) | [**jwksControllerGetJwks**](doc/AuthApi.md#jwkscontrollergetjwks) | **GET** /api/v1/auth/keys | Public verification keys for relay-bound JWTs (JWKS, #2343)
 [*BalanceReconciliationApi*](doc/BalanceReconciliationApi.md) | [**reconciliationControllerAssert**](doc/BalanceReconciliationApi.md#reconciliationcontrollerassert) | **POST** /api/v1/{region}/bean/reconciliations/assert | Record a balance assertion
 [*BalanceReconciliationApi*](doc/BalanceReconciliationApi.md) | [**reconciliationControllerCompute**](doc/BalanceReconciliationApi.md#reconciliationcontrollercompute) | **POST** /api/v1/{region}/bean/reconciliations | Preview reconciliation (book vs actual)
 [*BalanceReconciliationApi*](doc/BalanceReconciliationApi.md) | [**reconciliationControllerHistory**](doc/BalanceReconciliationApi.md#reconciliationcontrollerhistory) | **GET** /api/v1/{region}/bean/accounts/{accountId}/reconciliations | List reconciliation history for an account
@@ -490,6 +492,8 @@ Class | Method | HTTP request | Description
  - [RegionConfigDto](doc/RegionConfigDto.md)
  - [RegionInfoDto](doc/RegionInfoDto.md)
  - [RegionsMetadataResponseDto](doc/RegionsMetadataResponseDto.md)
+ - [RelayLoginDto](doc/RelayLoginDto.md)
+ - [RelayLoginResponseDto](doc/RelayLoginResponseDto.md)
  - [ReopenAccountDto](doc/ReopenAccountDto.md)
  - [ResolveResultDto](doc/ResolveResultDto.md)
  - [ResolveReviewDto](doc/ResolveReviewDto.md)

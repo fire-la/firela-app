@@ -230,6 +230,8 @@ export 'package:firela_api/src/model/recurring_suggestion_dto.dart';
 export 'package:firela_api/src/model/region_config_dto.dart';
 export 'package:firela_api/src/model/region_info_dto.dart';
 export 'package:firela_api/src/model/regions_metadata_response_dto.dart';
+export 'package:firela_api/src/model/relay_login_dto.dart';
+export 'package:firela_api/src/model/relay_login_response_dto.dart';
 export 'package:firela_api/src/model/reopen_account_dto.dart';
 export 'package:firela_api/src/model/resolve_result_dto.dart';
 export 'package:firela_api/src/model/resolve_review_dto.dart';

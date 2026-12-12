@@ -231,6 +231,8 @@ lib/src/model/recurring_suggestion_dto.dart
 lib/src/model/region_config_dto.dart
 lib/src/model/region_info_dto.dart
 lib/src/model/regions_metadata_response_dto.dart
+lib/src/model/relay_login_dto.dart
+lib/src/model/relay_login_response_dto.dart
 lib/src/model/reopen_account_dto.dart
 lib/src/model/resolve_result_dto.dart
 lib/src/model/resolve_review_dto.dart
